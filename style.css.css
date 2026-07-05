@@ -1,0 +1,258 @@
+/* ==========================================================================
+   Dent'oral Lounge — Custom Styles
+   Design tokens: Teal #0FA3B1 / Navy #0D2B45 / Gold #F5C16C / White / Light Gray #F8F9FA
+   Type: Poppins (system) + Cormorant Garamond italic (luxury accent word only)
+   Signature element: the "Smile Arc" — a recurring gold arc/curve motif used as
+   section dividers and card underlines, echoing a smile silhouette throughout.
+   ========================================================================== */
+
+:root{
+  --teal: #0FA3B1;
+  --teal-dark: #0b7a85;
+  --navy: #0D2B45;
+  --navy-soft: #163a5c;
+  --gold: #F5C16C;
+  --gold-soft: #f8d391;
+  --bg: #FFFFFF;
+  --bg-soft: #F8F9FA;
+  --ink: #0D2B45;
+  --ink-muted: #5c7186;
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 10px;
+  --shadow-soft: 0 20px 60px -20px rgba(13,43,69,0.25);
+  --shadow-card: 0 10px 30px -12px rgba(13,43,69,0.18);
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+
+html.dark{
+  --bg: #081826;
+  --bg-soft: #0e2436;
+  --ink: #F1F6F8;
+  --ink-muted: #9db2c4;
+  --shadow-soft: 0 20px 60px -20px rgba(0,0,0,0.6);
+  --shadow-card: 0 10px 30px -12px rgba(0,0,0,0.5);
+}
+
+*{ scroll-behavior: smooth; }
+
+body{
+  font-family:'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x:hidden;
+  transition: background .4s var(--ease), color .4s var(--ease);
+}
+
+.font-display{ font-family:'Poppins', sans-serif; }
+.accent-script{
+  font-family:'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--gold);
+  position: relative;
+}
+
+/* ---------- Utility surfaces ---------- */
+.glass{
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.4);
+}
+html.dark .glass{
+  background: rgba(13,43,69,0.55);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.glass-navy{
+  background: rgba(13,43,69,0.55);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.card-surface{
+  background: var(--bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(13,43,69,0.06);
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+html.dark .card-surface{ background: var(--bg-soft); border-color: rgba(255,255,255,0.06); }
+.card-surface:hover{ transform: translateY(-8px); box-shadow: var(--shadow-soft); }
+
+/* ---------- Buttons ---------- */
+.btn-gradient{
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+  color:#fff;
+  border-radius: 999px;
+  padding: 1rem 2.2rem;
+  font-weight: 600;
+  position: relative;
+  overflow:hidden;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+  box-shadow: 0 12px 30px -10px rgba(15,163,177,0.55);
+}
+.btn-gradient::after{
+  content:"";
+  position:absolute; inset:0;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-soft) 100%);
+  opacity:0; transition: opacity .35s var(--ease);
+}
+.btn-gradient span{ position:relative; z-index:1; }
+.btn-gradient:hover{ transform: translateY(-3px) scale(1.02); box-shadow: 0 18px 40px -10px rgba(15,163,177,0.65); }
+.btn-gradient:hover::after{ opacity:1; }
+.btn-gradient:hover span{ color: var(--navy); }
+
+.btn-outline{
+  border: 1.5px solid var(--teal);
+  color: var(--teal);
+  border-radius: 999px;
+  padding: 1rem 2.2rem;
+  font-weight: 600;
+  transition: all .35s var(--ease);
+}
+.btn-outline:hover{ background: var(--teal); color:#fff; transform: translateY(-3px); }
+
+.btn-whatsapp{
+  background:#25D366; color:#fff; border-radius:999px;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+  box-shadow: 0 12px 30px -10px rgba(37,211,102,0.6);
+}
+.btn-whatsapp:hover{ transform: translateY(-3px) scale(1.02); }
+
+/* ---------- Smile Arc signature divider ---------- */
+.smile-divider{ width:100%; line-height:0; }
+.smile-divider svg{ width:100%; height:auto; display:block; }
+
+.smile-underline{
+  position: relative;
+  display:inline-block;
+}
+.smile-underline::after{
+  content:"";
+  position:absolute; left:50%; bottom:-14px; transform: translateX(-50%);
+  width:64px; height:14px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 14'><path d='M2 2 Q32 16 62 2' stroke='%23F5C16C' stroke-width='3' fill='none' stroke-linecap='round'/></svg>") no-repeat center / contain;
+}
+
+.eyebrow{
+  display:inline-flex; align-items:center; gap:.5rem;
+  font-size:.78rem; letter-spacing:.18em; text-transform:uppercase;
+  font-weight:600;
+}
+.eyebrow::before{
+  content:""; width:26px; height:2px; background: var(--gold); display:inline-block; border-radius:2px;
+}
+
+/* ---------- Hero ---------- */
+.hero-bg{
+  background:
+    radial-gradient(circle at 15% 20%, rgba(15,163,177,0.18), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(245,193,108,0.16), transparent 40%),
+    linear-gradient(180deg, #06121e 0%, #0D2B45 55%, #123556 100%);
+}
+.hero-shape{
+  position:absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  animation: float 8s ease-in-out infinite;
+}
+@keyframes float{ 0%,100%{ transform: translateY(0px);} 50%{ transform: translateY(-18px);} }
+
+.stat-float{
+  animation: floatY 6s ease-in-out infinite;
+}
+@keyframes floatY{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-10px);} }
+
+/* ---------- Nav ---------- */
+#mainNav{ transition: background .4s var(--ease), box-shadow .4s var(--ease), padding .4s var(--ease); }
+#mainNav.scrolled{ box-shadow: 0 10px 30px -15px rgba(13,43,69,0.35); }
+.nav-link{ position:relative; }
+.nav-link::after{
+  content:""; position:absolute; left:0; bottom:-6px; width:0%; height:2px;
+  background: var(--gold); transition: width .35s var(--ease);
+}
+.nav-link:hover::after{ width:100%; }
+
+/* ---------- Counters ---------- */
+.counter-num{ font-variant-numeric: tabular-nums; }
+
+/* ---------- Services ---------- */
+.service-card .service-icon{
+  transition: transform .5s var(--ease), background .5s var(--ease);
+}
+.service-card:hover .service-icon{ transform: rotate(-8deg) scale(1.08); background: var(--gold); }
+
+/* ---------- Gallery ---------- */
+.gallery-item{ position:relative; overflow:hidden; border-radius: var(--radius-md); }
+.gallery-item img{ transition: transform .6s var(--ease); }
+.gallery-item:hover img{ transform: scale(1.08); }
+.gallery-overlay{
+  position:absolute; inset:0;
+  background: linear-gradient(180deg, transparent 40%, rgba(13,43,69,0.85) 100%);
+  opacity:0; transition: opacity .4s var(--ease);
+  display:flex; align-items:flex-end; padding:1.25rem;
+}
+.gallery-item:hover .gallery-overlay{ opacity:1; }
+
+.filter-btn{ transition: all .3s var(--ease); }
+.filter-btn.active{ background: var(--navy); color:#fff; }
+
+/* ---------- Testimonials ---------- */
+.swiper-pagination-bullet{ background: var(--teal) !important; opacity:.4; }
+.swiper-pagination-bullet-active{ opacity:1 !important; background: var(--gold) !important; }
+
+/* ---------- FAQ ---------- */
+.faq-item .faq-icon{ transition: transform .35s var(--ease); }
+.faq-item.open .faq-icon{ transform: rotate(45deg); }
+.faq-answer{
+  max-height:0; overflow:hidden; transition: max-height .45s var(--ease), padding .3s var(--ease);
+}
+.faq-item.open .faq-answer{ max-height: 400px; }
+
+/* ---------- Scroll to top / WhatsApp float ---------- */
+#scrollTop, #waFloat{
+  transition: transform .35s var(--ease), opacity .35s var(--ease);
+}
+#scrollTop.hidden-btn{ opacity:0; pointer-events:none; transform: translateY(20px); }
+
+/* ---------- Loader ---------- */
+#preloader{
+  position:fixed; inset:0; z-index:9999; background: var(--navy);
+  display:flex; align-items:center; justify-content:center;
+  transition: opacity .6s var(--ease), visibility .6s var(--ease);
+}
+.tooth-loader{
+  width:56px; height:56px; position:relative;
+}
+.tooth-loader svg{ animation: spin 1.4s linear infinite; }
+@keyframes spin{ to{ transform: rotate(360deg); } }
+
+/* ---------- Dark mode toggle ---------- */
+.toggle-track{ width:46px; height:24px; border-radius:999px; background: var(--navy); position:relative; transition: background .3s; }
+.toggle-dot{ position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:50%; background: var(--gold); transition: transform .35s var(--ease); }
+html.dark .toggle-dot{ transform: translateX(22px); }
+
+/* ---------- Section spacing rhythm ---------- */
+.section-pad{ padding-top: clamp(4rem,8vw,7rem); padding-bottom: clamp(4rem,8vw,7rem); }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Focus visibility ---------- */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Misc ---------- */
+.blur-card{ backdrop-filter: blur(10px); }
+::selection{ background: var(--gold); color: var(--navy); }
+
+.badge-gold{
+  background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+  color: var(--navy); font-weight:700; border-radius: 999px;
+}
